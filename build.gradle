@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+dependencies {
+    implementation files('libs/heroes_task_lib-1.0-SNAPSHOT.jar')
+}
+
+sourceSets {
+    main.java.srcDirs = ['src']
+    test.java.srcDirs = ['test']
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.register('algorithmTests', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'programs.AlgorithmTests'
+}
+
+check.dependsOn algorithmTests
+
+jar {
+    archiveFileName = 'heroes-student-task.jar'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
